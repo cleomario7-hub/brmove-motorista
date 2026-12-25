@@ -15,7 +15,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - run: npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor-community/background-geolocation@1 @capacitor/local-notifications@6 @capacitor/push-notifications@6
+      - run: npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor-community/background-geolocation@1 @capacitor/local-notifications@6 @capacitor/push-notifications@6 @capgo/capacitor-native-biometric@6.0.4
       - run: |
           cat > capacitor.config.json <<'EOF'
           {
