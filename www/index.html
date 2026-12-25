@@ -17,8 +17,10 @@ button.s{background:#fff;color:var(--r);border:1px solid var(--r)}
 button.g{background:#1e8e3e}
 a.btn{display:block;text-align:center;text-decoration:none;background:#fff;color:var(--r);border:1px solid var(--r);border-radius:10px;padding:12px;font-weight:700;margin-top:6px}
 nav{position:fixed;bottom:0;left:0;right:0;display:none;background:#fff;border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom)}
-nav a{flex:1;text-align:center;padding:14px 0;color:var(--mut);font-weight:600}
+nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 7px;color:var(--mut);font-size:12px;font-weight:600}
+nav a svg{width:24px;height:24px;padding:3px 14px;border-radius:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav a.on{color:var(--r)}
+nav a.on svg{background:#fde8e8}
 .st{font-size:13px;font-weight:700;color:var(--r);margin-bottom:4px}
 .av{width:96px;height:96px;border-radius:50%;background:#eee center/cover;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;color:var(--r)}
 .bar{height:8px;background:#eee;border-radius:6px;overflow:hidden;margin:6px 0 10px}
@@ -42,7 +44,7 @@ nav a.on{color:var(--r)}
 <body>
 <header><span class="lg"></span><span>BRMove <small>Motorista</small></span></header>
 <main id="app"></main>
-<nav><a data-t="home" onclick="go('home')">Corridas</a><a data-t="wallet" onclick="go('wallet')">Carteira</a><a data-t="prof" onclick="go('prof')">Perfil</a><a onclick="logout()">Sair</a></nav>
+<nav><a data-t="home" onclick="go('home')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>Corridas</a><a data-t="wallet" onclick="go('wallet')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V5a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v3"/><path d="M3 6v12a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-3"/><path d="M21 12h-4a2 2 0 0 0 0 4h4a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1z"/></svg>Carteira</a><a data-t="prof" onclick="go('prof')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Perfil</a><a onclick="logout()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>Sair</a></nav>
 <div id="toast"></div>
 <script>
 window.addEventListener('error',e=>{const a=document.getElementById('app');if(a&&!a.innerHTML.trim())a.innerHTML='<div class="card"><h2>Erro no app</h2><p>'+String(e.message)+'</p></div>'});
